@@ -14,5 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatData
   catId: 6
   catName: Cat6
+  catPrefab: {fileID: 2683409999992385933, guid: 8dcadecdabdd33846aaa262bfeed2dee, type: 3}
   maxLevel: 10
   segmentsPerLevel: 6
+  baseDamage: 10
+  damagePerLevel: 5
+  baseFireRate: 1
+  fireRatePerLevel: 0.1
+  baseDetectionRange: 5
+  detectionRangePerLevel: 0.3
+  baseBulletSpeed: 8
+  bulletSpeedPerLevel: 0.5
