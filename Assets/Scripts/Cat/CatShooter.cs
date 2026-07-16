@@ -9,6 +9,10 @@ public class CatShooter : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private LayerMask enemyLayer;
+
+    private ITargetFinder targetFinder;
+    private IWeapon weapon;
 
     private float fireCooldown;
     private Transform currentTarget;
@@ -18,11 +22,11 @@ public class CatShooter : MonoBehaviour
     private float currentDetectionRange;
     private float currentBulletSpeed;
 
-    public string GetCatId() => catData.catId;
-    void HandleUpgrade(string catId)
+    void Awake()
     {
-        if (catId == catData.catId)
-            RefreshStatsFromLevel();
+        // Dependency Injection thủ công — dễ thay bằng finder/weapon khác khi cần
+        targetFinder = new NearestEnemyFinder(enemyLayer);
+        weapon = new BulletWeapon(bulletPrefab);
     }
 
     void Start()
@@ -42,9 +46,7 @@ public class CatShooter : MonoBehaviour
     void Update()
     {
         fireCooldown -= Time.deltaTime;
-        currentTarget = FindNearestEnemy();
-
-        Debug.Log($"[SHOOT DEBUG] {gameObject.name}: target={(currentTarget == null ? "NULL" : currentTarget.name)}, cooldown={fireCooldown:F2}");
+        currentTarget = targetFinder.FindTarget(transform.position, currentDetectionRange);
 
         if (currentTarget != null && fireCooldown <= 0f)
         {
@@ -58,34 +60,11 @@ public class CatShooter : MonoBehaviour
         animator.SetTrigger("Shoot");
     }
 
+    // Gọi từ Animation Event, giữ nguyên như cũ
     public void SpawnBullet()
     {
-        if (currentTarget == null) return;
-
-        GameObject bulletObj = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
-        Vector2 direction = (currentTarget.position - firePoint.position).normalized;
-
-        Bullet bullet = bulletObj.GetComponent<Bullet>();
-        bullet.Initialize(direction, currentBulletSpeed, currentDamage);
+        weapon.Fire(firePoint, currentTarget, currentDamage, currentBulletSpeed);
     }
 
-    Transform FindNearestEnemy()
-    {
-        int enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, currentDetectionRange, enemyLayer);
-
-        Transform nearest = null;
-        float minDist = Mathf.Infinity;
-
-        foreach (var hit in hits)
-        {
-            float dist = Vector2.Distance(transform.position, hit.transform.position);
-            if (dist < minDist)
-            {
-                minDist = dist;
-                nearest = hit.transform;
-            }
-        }
-        return nearest;
-    }
+    public string GetCatId() => catData.catId;
 }

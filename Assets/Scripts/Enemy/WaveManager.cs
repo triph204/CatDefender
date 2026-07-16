@@ -20,10 +20,11 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float delayBetweenWaves = 3f;
 
     [Header("UI")]
-    [SerializeField] private TextMeshProUGUI waveText;   // kéo Text (TMP) vào đây
+    [SerializeField] private TextMeshProUGUI waveText;
 
     private int currentWaveIndex = 0;
     private int aliveEnemyCount = 0;
+    private bool canStart = false; // cờ chờ tín hiệu bắt đầu
 
     public event Action OnAllWavesCompleted;
 
@@ -33,20 +34,25 @@ public class WaveManager : MonoBehaviour
         StartCoroutine(RunWaves());
     }
 
+    public void BeginSpawning()
+    {
+        canStart = true;
+    }
+
     IEnumerator RunWaves()
     {
+        yield return new WaitUntil(() => canStart); // đứng chờ ở đây cho tới khi được phép chạy
+
         while (currentWaveIndex < waves.Count)
         {
-            UpdateWaveText(); // nhảy số ngay khi wave mới bắt đầu
+            UpdateWaveText();
 
             yield return StartCoroutine(SpawnWave(waves[currentWaveIndex]));
 
-            // đợi cho đến khi TẤT CẢ enemy của wave này chết hết
             yield return new WaitUntil(() => aliveEnemyCount <= 0);
 
             currentWaveIndex++;
 
-            // đợi 3 giây rồi mới thả wave tiếp theo
             if (currentWaveIndex < waves.Count)
                 yield return new WaitForSeconds(delayBetweenWaves);
         }

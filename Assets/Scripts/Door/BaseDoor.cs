@@ -14,6 +14,7 @@ public class BaseDoor : MonoBehaviour, IDamageable
 
     public event Action OnDoorDestroyed;
     public event Action<int, int> OnHealthChanged;
+    public event Action<int> OnMaxHealthUpgraded;
 
     void Awake()
     {
@@ -42,5 +43,30 @@ public class BaseDoor : MonoBehaviour, IDamageable
             IsDestroyed = true;
             OnDoorDestroyed?.Invoke();
         }
+    }
+    public void UpgradeMaxHealth(int additionalHealth)
+    {
+        maxHealth += additionalHealth;
+        currentHealth = maxHealth; // hồi đầy máu luôn khi nâng cấp (tùy chọn thiết kế)
+
+        OnMaxHealthUpgraded?.Invoke(maxHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    // Dùng khi muốn set thẳng level-based data thay vì cộng dồn
+    public void SetMaxHealth(int newMaxHealth, bool healToFull = true)
+    {
+        maxHealth = newMaxHealth;
+        if (healToFull) currentHealth = maxHealth;
+
+        OnMaxHealthUpgraded?.Invoke(maxHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+    public void Heal(int amount)
+    {
+        if (IsDestroyed) return;
+
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 }

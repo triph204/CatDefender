@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatData
   catId: 7
   catName: Cat7
-  catPrefab: {fileID: 984470524239692585, guid: 21e0e432992332d48a0984b6cebcc22f, type: 3}
+  catPrefab: {fileID: 5765949210534409863, guid: 2518cfd06bb9e2c459ae09b5bccae7d7, type: 3}
   maxLevel: 10
   segmentsPerLevel: 6
   baseDamage: 10

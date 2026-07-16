@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class LobbyCat : MonoBehaviour, ISelectable
 {
+    private Sprite highlightFrameSprite;
+    private float frameScale = 1f;
+    private float frameOffsetX = 0f;
+    private float frameOffsetY = 0f;
+
+    private GameObject highlightFrame;
     private Vector3 lobbyOriginalPosition;
     private Transform lobbyOriginalParent;
     private PlacementSlot currentSlot;
@@ -14,6 +20,44 @@ public class LobbyCat : MonoBehaviour, ISelectable
         CatShooter shooter = GetComponent<CatShooter>();
         if (shooter != null)
             shooter.enabled = false;
+
+        CreateHighlightFrame();
+    }
+
+    public void SetHighlightSprite(Sprite sprite)
+    {
+        highlightFrameSprite = sprite;
+    }
+
+    public void SetHighlightTransform(float scale, float offX, float offY)
+    {
+        frameScale = scale;
+        frameOffsetX = offX;
+        frameOffsetY = offY;
+    }
+
+    void CreateHighlightFrame()
+    {
+        if (highlightFrameSprite == null) return;
+
+        GameObject frame = new GameObject("HighlightFrame");
+        frame.transform.SetParent(transform.parent);
+        frame.transform.localPosition = new Vector3(frameOffsetX, frameOffsetY, 0f);
+        frame.transform.localRotation = Quaternion.identity;
+        frame.transform.localScale = Vector3.one * frameScale;
+
+        SpriteRenderer sr = frame.AddComponent<SpriteRenderer>();
+        sr.sprite = highlightFrameSprite;
+
+        SpriteRenderer myRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (myRenderer != null)
+        {
+            sr.sortingLayerID = myRenderer.sortingLayerID;
+            sr.sortingOrder = myRenderer.sortingOrder - 1;
+        }
+
+        highlightFrame = frame;
+        highlightFrame.SetActive(false);
     }
 
     void OnMouseDown()
@@ -24,14 +68,20 @@ public class LobbyCat : MonoBehaviour, ISelectable
 
     public void SetHighlight(bool on)
     {
-        // không cần hiệu ứng viền cho mèo ở lobby
+        if (highlightFrame != null)
+            highlightFrame.SetActive(on);
     }
 
-    public void MoveToSlot(PlacementSlot slot)
+    public void MoveToSlot(PlacementSlot slot, float scale, float offX, float offY)
     {
         currentSlot = slot;
         transform.SetParent(slot.transform);
-        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+        transform.localScale = Vector3.one * scale;
+
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        float halfHeight = sr != null ? sr.bounds.extents.y : 0f;
+        transform.localPosition = new Vector3(offX, halfHeight + offY, 0f);
 
         CatShooter shooter = GetComponent<CatShooter>();
         if (shooter != null)
@@ -39,6 +89,8 @@ public class LobbyCat : MonoBehaviour, ISelectable
             shooter.enabled = true;
             shooter.RefreshStatsFromLevel();
         }
+
+        SetHighlight(false);
     }
 
     public void ReturnToLobby()
@@ -50,6 +102,15 @@ public class LobbyCat : MonoBehaviour, ISelectable
         CatShooter shooter = GetComponent<CatShooter>();
         if (shooter != null)
             shooter.enabled = false;
+    }
+
+    void OnDestroy()
+    {
+        if (PlacedCatSelectionManager.CurrentSelected == (ISelectable)this)
+            PlacedCatSelectionManager.ClearSelection();
+
+        if (highlightFrame != null)
+            Destroy(highlightFrame);
     }
 
     public bool IsPlaced => currentSlot != null;

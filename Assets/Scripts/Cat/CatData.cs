@@ -5,28 +5,24 @@ public class CatData : ScriptableObject
 {
     public string catId;
     public string catName;
-    public GameObject catPrefab; // đổi từ Sprite sang GameObject prefab
+    public GameObject catPrefab;
     public int maxLevel = 10;
     public int segmentsPerLevel = 4;
 
-    [Header("Damage")]
-    public int baseDamage = 10;
-    public int damagePerLevel = 5;
-
-    [Header("Fire Rate")]
+    [Header("Base Stats")]
+    public float baseDamage = 10;
+    public float damagePerLevel = 5;
     public float baseFireRate = 1f;
     public float fireRatePerLevel = 0.1f;
-
-    [Header("Detection Range")]
     public float baseDetectionRange = 5f;
     public float detectionRangePerLevel = 0.3f;
-
-    [Header("Bullet Speed")]
     public float baseBulletSpeed = 8f;
     public float bulletSpeedPerLevel = 0.5f;
 
-    public int GetDamageForLevel(int level) => baseDamage + (level - 1) * damagePerLevel;
-    public float GetFireRateForLevel(int level) => baseFireRate + (level - 1) * fireRatePerLevel;
-    public float GetDetectionRangeForLevel(int level) => baseDetectionRange + (level - 1) * detectionRangePerLevel;
-    public float GetBulletSpeedForLevel(int level) => baseBulletSpeed + (level - 1) * bulletSpeedPerLevel;
+    private readonly IStatGrowth growth = new LinearGrowth();
+
+    public int GetDamageForLevel(int level) => Mathf.RoundToInt(growth.GetValue(baseDamage, damagePerLevel, level));
+    public float GetFireRateForLevel(int level) => growth.GetValue(baseFireRate, fireRatePerLevel, level);
+    public float GetDetectionRangeForLevel(int level) => growth.GetValue(baseDetectionRange, detectionRangePerLevel, level);
+    public float GetBulletSpeedForLevel(int level) => growth.GetValue(baseBulletSpeed, bulletSpeedPerLevel, level);
 }

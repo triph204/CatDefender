@@ -14,11 +14,10 @@ public class Bullet : MonoBehaviour
         speed = spd;
         damage = dmg;
 
-        // Xoay đạn theo hướng bay (nếu sprite đạn có hình mũi tên/thon dài)
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
 
-        Destroy(gameObject, lifeTime); // tự hủy nếu bay quá xa không trúng gì
+        Destroy(gameObject, lifeTime);
     }
 
     void Update()
