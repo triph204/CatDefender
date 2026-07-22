@@ -3,6 +3,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CatData", menuName = "Game/Cat Data")]
 public class CatData : ScriptableObject
 {
+    [Header("Unlock")]
+    public int unlockCost = 500;
+    public bool isDefaultUnlocked = false;
+
     public string catId;
     public string catName;
     public GameObject catPrefab;

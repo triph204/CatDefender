@@ -196,8 +196,12 @@ MonoBehaviour:
   moveSpeed: 0.5
   damage: 10
   attackInterval: 1
-  attackRange: 0.5
+  attackRange: 0.6
   animator: {fileID: 7197392940656456916}
+  blockerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  blockerDetectionRange: 1
 --- !u!50 &-4456102537368975515
 Rigidbody2D:
   serializedVersion: 5

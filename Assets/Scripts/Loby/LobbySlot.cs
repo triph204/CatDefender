@@ -17,6 +17,10 @@ public class LobbySlot : MonoBehaviour
     void OnMouseDown()
     {
         if (currentCatInstance != null) return;
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.lobbyClick);
+
         CatPickerUI.Instance.Open(OnCatChosen);
     }
 
@@ -24,8 +28,7 @@ public class LobbySlot : MonoBehaviour
     {
         if (data.catPrefab == null) return;
 
-        GameObject instance = Instantiate(data.catPrefab, transform.position, Quaternion.identity);
-        instance.transform.SetParent(transform);
+        GameObject instance = Instantiate(data.catPrefab, transform);
         instance.transform.localRotation = Quaternion.identity;
         instance.transform.localScale = Vector3.one * catDisplayScale;
 
@@ -39,6 +42,9 @@ public class LobbySlot : MonoBehaviour
         if (lobbyCat == null) lobbyCat = instance.AddComponent<LobbyCat>();
         lobbyCat.SetHighlightSprite(highlightFrameSprite);
         lobbyCat.SetHighlightTransform(frameScale, frameOffsetX, frameOffsetY);
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.catAppear);
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.enabled = false;

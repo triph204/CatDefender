@@ -63,6 +63,8 @@ public class CatShooter : MonoBehaviour
     // Gọi từ Animation Event, giữ nguyên như cũ
     public void SpawnBullet()
     {
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.bullet);
         weapon.Fire(firePoint, currentTarget, currentDamage, currentBulletSpeed);
     }
 

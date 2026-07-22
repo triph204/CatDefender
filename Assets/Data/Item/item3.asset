@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4c983bba40387449ee55cf7020536e, type: 3}
+  m_Name: item3
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  useSound: {fileID: 8300000, guid: c64a0069a152a624186a9a930a7d096f, type: 3}
+  isBlockerUnit: 0
+  blockerHealth: 100
+  blockerAttackDamage: 15
+  blockerAttackInterval: 1
+  blockerAttackRange: 1.5
+  itemId: 3
+  itemName: Boom
+  icon: {fileID: 752903079900857444, guid: 5e88129a8b0bc034791ce4a24226605a, type: 3}
+  cost: 100
+  effectPrefab: {fileID: 3011882374341599523, guid: 984b05b0cb8a8344c9d2029fcd7dfd2d, type: 3}
+  damageAmount: 50
+  radius: 2
+  autoTargetNearest: 0
+  searchRange: 10

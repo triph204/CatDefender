@@ -17,6 +17,8 @@ public class CatSelectPanel : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        Audio.instance.PlaySound(Audio.instance.lobbyClick);
+
         OnPanelClicked?.Invoke(this);
     }
 

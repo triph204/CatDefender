@@ -36,7 +36,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         IsDestroyed = true;
         OnDeath?.Invoke(); // báo cho WaveManager biết ngay (trừ aliveEnemyCount ngay, không cần đợi animation)
-
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.enemyDeath);
         // Tắt các component gây cản trở animation chết (AI, Collider...)
         var enemyAI = GetComponent<EnemyAI>();
         if (enemyAI != null) enemyAI.enabled = false;

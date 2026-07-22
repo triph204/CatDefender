@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4c983bba40387449ee55cf7020536e, type: 3}
+  m_Name: item1
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  useSound: {fileID: 8300000, guid: db1ddc94d05a8d444868d446b019b751, type: 3}
+  isBlockerUnit: 1
+  blockerHealth: 100
+  blockerAttackDamage: 15
+  blockerAttackInterval: 2
+  blockerAttackRange: 0.8
+  itemId: 1
+  itemName: CatBoxing
+  icon: {fileID: 5909766479160553677, guid: 53748f396f756224480ba7d91ded3917, type: 3}
+  cost: 100
+  effectPrefab: {fileID: 4524536488630437909, guid: c7517aa57d209ef468bc5a53dee44f75, type: 3}
+  damageAmount: 50
+  radius: 2
+  autoTargetNearest: 1
+  searchRange: 10

@@ -17,7 +17,8 @@ public class BattlePrepManager : MonoBehaviour
     {
         timer = prepTime;
         battleStarted = false;
-
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.ccountdown);
         UpdateCountdownText();
     }
 

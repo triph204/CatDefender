@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4c983bba40387449ee55cf7020536e, type: 3}
+  m_Name: item4
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
+  useSound: {fileID: 8300000, guid: 9dcddc1cba989d94699d069b0bc48daa, type: 3}
+  isBlockerUnit: 0
+  blockerHealth: 100
+  blockerAttackDamage: 15
+  blockerAttackInterval: 1
+  blockerAttackRange: 1.5
+  itemId: 4
+  itemName: Exp1
+  icon: {fileID: 3878777246104867239, guid: d6d88d836fc41d44dabd65439aa14008, type: 3}
+  cost: 100
+  effectPrefab: {fileID: 1086304078116629153, guid: 4a1af7ff01bb70e4ca87d78d515a5a9c, type: 3}
+  damageAmount: 50
+  radius: 2
+  autoTargetNearest: 0
+  searchRange: 10

@@ -411,8 +411,12 @@ MonoBehaviour:
   moveSpeed: 0.5
   damage: 10
   attackInterval: 1
-  attackRange: 0.5
+  attackRange: 0.6
   animator: {fileID: 8931764910497533460}
+  blockerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  blockerDetectionRange: 1
 --- !u!61 &3920060254260523263
 BoxCollider2D:
   m_ObjectHideFlags: 0

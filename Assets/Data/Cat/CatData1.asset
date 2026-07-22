@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81c6d73e529df54f9cc973bff31cca0, type: 3}
   m_Name: CatData1
   m_EditorClassIdentifier: Assembly-CSharp::CatData
+  unlockCost: 0
+  isDefaultUnlocked: 1
   catId: 1
   catName: ' Cat1 '
   catPrefab: {fileID: 8127107067464238330, guid: 53c609de6dd452d44b676b96bdfcd249, type: 3}

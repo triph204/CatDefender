@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 125, y: -0}
+  m_AnchoredPosition: {x: 113, y: 5}
   m_SizeDelta: {x: 459.45, y: 66.97}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3246693097578891914
@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Medium damage \nto enemies"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1c35289b22f315745b9da61885823c62, type: 2}
-  m_sharedMaterial: {fileID: 8228826114968173353, guid: 1c35289b22f315745b9da61885823c62, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -249,7 +249,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 157.69, y: 5.68}
+  m_AnchoredPosition: {x: 174, y: 5.68}
   m_SizeDelta: {x: 98.87, y: 67.38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2459677156052730942
@@ -446,7 +446,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.2, y: 1.0999985}
+  m_AnchoredPosition: {x: 22, y: 1.0999985}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6208978703919503226
@@ -479,8 +479,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1c35289b22f315745b9da61885823c62, type: 2}
-  m_sharedMaterial: {fileID: 8228826114968173353, guid: 1c35289b22f315745b9da61885823c62, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -504,8 +504,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -583,7 +583,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -19.4, y: 2.1}
+  m_AnchoredPosition: {x: -23, y: 2.1}
   m_SizeDelta: {x: 25.83, y: 22.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7874732025111213758

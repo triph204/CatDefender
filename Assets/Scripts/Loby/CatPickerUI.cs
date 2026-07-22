@@ -16,18 +16,31 @@ public class CatPickerUI : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        panelRoot.SetActive(false);
+        ClearListContainer();
+        if (panelRoot != null)
+            panelRoot.SetActive(false);
+    }
+
+    void ClearListContainer()
+    {
+        if (listContainer == null) return;
+
+        for (int i = listContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(listContainer.GetChild(i).gameObject);
+        }
     }
 
     public void Open(Action<CatData> onSelected)
     {
         onSelectedCallback = onSelected;
 
-        foreach (Transform child in listContainer)
-            Destroy(child.gameObject);
+        ClearListContainer();
 
         foreach (var data in allCatData)
         {
+            if (!IsUnlocked(data)) continue;
+
             GameObject btnObj = Instantiate(catButtonPrefab, listContainer);
             Transform iconTransform = btnObj.transform.Find("Icon");
             Image icon = iconTransform != null ? iconTransform.GetComponent<Image>() : null;
@@ -49,14 +62,23 @@ public class CatPickerUI : MonoBehaviour
         panelRoot.SetActive(true);
     }
 
+    bool IsUnlocked(CatData data)
+    {
+        if (data.isDefaultUnlocked) return true;
+        return PlayerPrefs.GetInt($"{data.catId}_unlocked", 0) == 1;
+    }
+
     void OnCatSelected(CatData data)
     {
         onSelectedCallback?.Invoke(data);
-        panelRoot.SetActive(false);
+        Close();
     }
 
     public void Close()
     {
-        panelRoot.SetActive(false);
+        if (panelRoot != null)
+            panelRoot.SetActive(false);
+
+        ClearListContainer();
     }
 }

@@ -478,8 +478,12 @@ MonoBehaviour:
   moveSpeed: 0.5
   damage: 10
   attackInterval: 1
-  attackRange: 0.5
+  attackRange: 0.6
   animator: {fileID: 8953726090039478118}
+  blockerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  blockerDetectionRange: 1
 --- !u!114 &8776421038043023841
 MonoBehaviour:
   m_ObjectHideFlags: 0

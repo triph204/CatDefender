@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6638239090258257105}
   - component: {fileID: 6358799642324416838}
   - component: {fileID: 3749015077457286436}
+  - component: {fileID: 6719642337191715806}
   m_Layer: 5
   m_Name: Up
   m_TagString: Untagged
@@ -35,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 165, y: 10.820038}
-  m_SizeDelta: {x: 107.74, y: 108.4}
+  m_AnchoredPosition: {x: 167.7875, y: 13.6872}
+  m_SizeDelta: {x: 113.3149, y: 114.1342}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6638239090258257105
 CanvasRenderer:
@@ -120,6 +121,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6719642337191715806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2460163039212941277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &2488617344779202516
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +172,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58.690063, y: 50}
+  m_AnchoredPosition: {x: 64, y: 41}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4583907615400479128
@@ -291,8 +309,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.6900635, y: 7}
-  m_SizeDelta: {x: 203.38, y: 80.02}
+  m_AnchoredPosition: {x: 13, y: -10.099}
+  m_SizeDelta: {x: 187.1222, y: 82.199}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4452938445821190207
 CanvasRenderer:
@@ -371,8 +389,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -395, y: 200}
-  m_SizeDelta: {x: -2485.93, y: -1273.85}
+  m_AnchoredPosition: {x: -381.62012, y: 209.47736}
+  m_SizeDelta: {x: -2459.1702, y: -1254.8953}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &81790044879615990
 CanvasRenderer:
@@ -435,6 +453,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5c5eb6e1f1399f34ab63c8ebd887b23c, type: 3}
   - {fileID: 21300000, guid: 433955e0af3fdd047986b253c6e3f409, type: 3}
   - {fileID: 21300000, guid: d9fb1fb0a4e85d14fba8627d6117d21b, type: 3}
+  lockIcon: {fileID: 0}
+  lockButton: {fileID: 0}
+  unlockCostText: {fileID: 0}
+  wallet: {fileID: 0}
 --- !u!1 &7297372799784641232
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,8 +491,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.3852024, y: 5.1582017}
-  m_SizeDelta: {x: 547.6559, y: 194.7417}
+  m_AnchoredPosition: {x: -11.315, y: 5.1601}
+  m_SizeDelta: {x: 571.2462, y: 218.8399}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5501785162736597837
 CanvasRenderer:

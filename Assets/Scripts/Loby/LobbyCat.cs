@@ -59,17 +59,19 @@ public class LobbyCat : MonoBehaviour, ISelectable
         highlightFrame = frame;
         highlightFrame.SetActive(false);
     }
-
-    void OnMouseDown()
-    {
-        if (currentSlot != null) return;
-        PlacedCatSelectionManager.Select(this);
-    }
-
     public void SetHighlight(bool on)
     {
         if (highlightFrame != null)
             highlightFrame.SetActive(on);
+    }
+    void OnMouseDown()
+    {
+        if (currentSlot != null) return;
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.lobbyClick);
+
+        PlacedCatSelectionManager.Select(this);
     }
 
     public void MoveToSlot(PlacementSlot slot, float scale, float offX, float offY)
@@ -89,6 +91,9 @@ public class LobbyCat : MonoBehaviour, ISelectable
             shooter.enabled = true;
             shooter.RefreshStatsFromLevel();
         }
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.catAppear);
 
         SetHighlight(false);
     }
