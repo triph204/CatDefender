@@ -11,6 +11,14 @@ public class PauseManager : MonoBehaviour
         isPaused = !isPaused;
         pausePanel.SetActive(isPaused);
         Time.timeScale = isPaused ? 0f : 1f;
+
+        if (Audio.instance != null && Audio.instance.ccountdown != null)
+        {
+            if (isPaused)
+                Audio.instance.ccountdown.Pause();
+            else
+                Audio.instance.ccountdown.UnPause();
+        }
     }
 
     public void ResumeGame()
@@ -18,14 +26,16 @@ public class PauseManager : MonoBehaviour
         isPaused = false;
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
+
+        if (Audio.instance != null && Audio.instance.ccountdown != null)
+            Audio.instance.ccountdown.UnPause();
     }
+
     public void RestartGame()
     {
-        // Nếu trước đó có pause (Time.timeScale = 0), phải reset lại trước khi load scene
         Time.timeScale = 1f;
 
         Scene currentScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currentScene.name);
     }
-
 }

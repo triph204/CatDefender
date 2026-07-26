@@ -9,6 +9,8 @@ public static class PlacedCatSelectionManager
 
         CurrentSelected = target;
         target.SetHighlight(true);
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.lobbyClick);
     }
 
     public static void ClearSelection()

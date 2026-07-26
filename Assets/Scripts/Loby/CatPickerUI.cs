@@ -39,7 +39,7 @@ public class CatPickerUI : MonoBehaviour
 
         foreach (var data in allCatData)
         {
-            if (!IsUnlocked(data)) continue;
+            if (!IsUnlocked(data)) continue; // <-- CHỈ hiện mèo đã mua/mở khóa
 
             GameObject btnObj = Instantiate(catButtonPrefab, listContainer);
             Transform iconTransform = btnObj.transform.Find("Icon");

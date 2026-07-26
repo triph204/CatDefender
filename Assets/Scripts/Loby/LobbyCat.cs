@@ -8,20 +8,19 @@ public class LobbyCat : MonoBehaviour, ISelectable
     private float frameOffsetY = 0f;
 
     private GameObject highlightFrame;
-    private Vector3 lobbyOriginalPosition;
-    private Transform lobbyOriginalParent;
+    private LobbySlot ownerLobbySlot;
     private PlacementSlot currentSlot;
 
     void Start()
     {
-        lobbyOriginalPosition = transform.position;
-        lobbyOriginalParent = transform.parent;
-
         CatShooter shooter = GetComponent<CatShooter>();
         if (shooter != null)
             shooter.enabled = false;
+    }
 
-        CreateHighlightFrame();
+    public void SetLobbySlot(LobbySlot slot)
+    {
+        ownerLobbySlot = slot;
     }
 
     public void SetHighlightSprite(Sprite sprite)
@@ -36,9 +35,31 @@ public class LobbyCat : MonoBehaviour, ISelectable
         frameOffsetY = offY;
     }
 
+    void OnMouseDown()
+    {
+        PlacedCatSelectionManager.Select(this);
+    }
+
+    public void SetHighlight(bool on)
+    {
+        if (on)
+        {
+            CreateHighlightFrame();
+        }
+        else
+        {
+            if (highlightFrame != null)
+            {
+                Destroy(highlightFrame);
+                highlightFrame = null;
+            }
+        }
+    }
+
     void CreateHighlightFrame()
     {
         if (highlightFrameSprite == null) return;
+        if (highlightFrame != null) return;
 
         GameObject frame = new GameObject("HighlightFrame");
         frame.transform.SetParent(transform.parent);
@@ -57,25 +78,23 @@ public class LobbyCat : MonoBehaviour, ISelectable
         }
 
         highlightFrame = frame;
-        highlightFrame.SetActive(false);
-    }
-    public void SetHighlight(bool on)
-    {
-        if (highlightFrame != null)
-            highlightFrame.SetActive(on);
-    }
-    void OnMouseDown()
-    {
-        if (currentSlot != null) return;
-
-        if (Audio.instance != null)
-            Audio.instance.PlaySound(Audio.instance.lobbyClick);
-
-        PlacedCatSelectionManager.Select(this);
     }
 
     public void MoveToSlot(PlacementSlot slot, float scale, float offX, float offY)
     {
+        if (ownerLobbySlot != null)
+        {
+            ownerLobbySlot.ClearSlot();
+            ownerLobbySlot = null;
+        }
+
+        if (currentSlot != null && currentSlot != slot)
+        {
+            currentSlot.ClearSlot();
+        }
+
+        SetHighlight(false);
+
         currentSlot = slot;
         transform.SetParent(slot.transform);
         transform.localRotation = Quaternion.identity;
@@ -91,23 +110,32 @@ public class LobbyCat : MonoBehaviour, ISelectable
             shooter.enabled = true;
             shooter.RefreshStatsFromLevel();
         }
-
-        if (Audio.instance != null)
-            Audio.instance.PlaySound(Audio.instance.catAppear);
-
-        SetHighlight(false);
     }
 
-    public void ReturnToLobby()
+    public void ReturnToLobbySlot(Transform lobbySlotTransform, float scale, float offX, float offY)
     {
-        currentSlot = null;
-        transform.SetParent(lobbyOriginalParent);
-        transform.position = lobbyOriginalPosition;
+        if (currentSlot != null)
+        {
+            currentSlot.ClearSlot();
+            currentSlot = null;
+        }
+
+        SetHighlight(false);
+
+        transform.SetParent(lobbySlotTransform);
+        transform.localRotation = Quaternion.identity;
+        transform.localScale = Vector3.one * scale;
+
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        float halfHeight = sr != null ? sr.bounds.extents.y : 0f;
+        transform.localPosition = new Vector3(offX, halfHeight + offY, 0f);
 
         CatShooter shooter = GetComponent<CatShooter>();
         if (shooter != null)
             shooter.enabled = false;
     }
+
+    public bool IsPlaced => currentSlot != null;
 
     void OnDestroy()
     {
@@ -117,6 +145,4 @@ public class LobbyCat : MonoBehaviour, ISelectable
         if (highlightFrame != null)
             Destroy(highlightFrame);
     }
-
-    public bool IsPlaced => currentSlot != null;
 }

@@ -25,5 +25,5 @@ MonoBehaviour:
   effectPrefab: {fileID: 8581577423565117294, guid: 7c9bc60c27ca3d74bb99fe9b055d0118, type: 3}
   damageAmount: 50
   radius: 2
-  autoTargetNearest: 1
+  autoTargetNearest: 0
   searchRange: 10

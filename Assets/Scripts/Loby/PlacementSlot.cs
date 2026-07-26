@@ -10,6 +10,11 @@ public class PlacementSlot : MonoBehaviour
     [SerializeField] private float offsetX = 0f;
     [SerializeField] private float offsetY = 0f;
 
+    [Header("Highlight Frame (khi mèo đứng ở đây)")]
+    [SerializeField] private float frameScale = 1.5f;
+    [SerializeField] private float frameOffsetX = 0f;
+    [SerializeField] private float frameOffsetY = 0f;
+
     private Collider2D slotCollider;
 
     void Awake()
@@ -24,6 +29,8 @@ public class PlacementSlot : MonoBehaviour
         if (PlacedCatSelectionManager.CurrentSelected is LobbyCat selectedLobbyCat && selectedLobbyCat != null)
         {
             selectedLobbyCat.MoveToSlot(this, catDisplayScale, offsetX, offsetY);
+            selectedLobbyCat.SetHighlightTransform(frameScale, frameOffsetX, frameOffsetY); // đổi kích thước viền cho phù hợp thùng gỗ
+
             currentCatInstance = selectedLobbyCat.gameObject;
             currentCatId = selectedLobbyCat.GetComponent<CatShooter>()?.GetCatId();
 
@@ -31,7 +38,8 @@ public class PlacementSlot : MonoBehaviour
 
             if (slotCollider != null)
                 slotCollider.enabled = false;
-
+            if (Audio.instance != null)
+                Audio.instance.PlaySound(Audio.instance.catAppear);
             return;
         }
 

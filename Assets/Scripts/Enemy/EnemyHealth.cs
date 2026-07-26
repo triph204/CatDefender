@@ -6,7 +6,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private int maxHealth = 30;
     [SerializeField] private Animator animator;
-    [SerializeField] private float destroyDelay = 1f; // thời gian chờ animation Die chạy xong
+    [SerializeField] private float destroyDelay = 1f;
+
+    [Header("Reward")]
+    [SerializeField] private int goldReward = 10;
 
     private int currentHealth;
 
@@ -35,10 +38,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     void Die()
     {
         IsDestroyed = true;
-        OnDeath?.Invoke(); // báo cho WaveManager biết ngay (trừ aliveEnemyCount ngay, không cần đợi animation)
+        OnDeath?.Invoke();
+
         if (Audio.instance != null)
             Audio.instance.PlaySound(Audio.instance.enemyDeath);
-        // Tắt các component gây cản trở animation chết (AI, Collider...)
+
+        if (CoinFxManager.instance != null)
+            CoinFxManager.instance.SpawnCoin(transform.position, goldReward);
+
         var enemyAI = GetComponent<EnemyAI>();
         if (enemyAI != null) enemyAI.enabled = false;
 
@@ -52,7 +59,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
         else
         {
-            Destroy(gameObject); // fallback nếu không có animator
+            Destroy(gameObject);
         }
     }
 

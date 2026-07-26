@@ -328,7 +328,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2071609903
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1205216054434779900, guid: 4985f3d9f84fecb4e9fdcccea57d79ed, type: 3}
@@ -446,6 +446,8 @@ MonoBehaviour:
   maxHealth: 30
   animator: {fileID: 1077731384511643443}
   destroyDelay: 1
+  goldReward: 10
+  worldCoinPrefab: {fileID: 8942860436901077779, guid: f453480dc89e4f740b4e052ac359a5f8, type: 3}
 --- !u!50 &5001254338912123745
 Rigidbody2D:
   serializedVersion: 5

@@ -19,12 +19,18 @@ public class GameResultManager : MonoBehaviour
     void ShowWinPanel()
     {
         winPanel.SetActive(true);
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.win);
         Time.timeScale = 0f; // dừng game lại (tùy chọn)
     }
 
     void ShowLosePanel()
     {
         losePanel.SetActive(true);
+
+        if (Audio.instance != null)
+            Audio.instance.PlaySound(Audio.instance.lose);
         Time.timeScale = 0f;
     }
 

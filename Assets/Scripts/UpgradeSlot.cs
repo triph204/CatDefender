@@ -38,6 +38,12 @@ public class UpgradeSlot : MonoBehaviour
 
     void LoadUnlockState()
     {
+        if (catData.isDefaultUnlocked)
+        {
+            isUnlocked = true;
+            return;
+        }
+
         isUnlocked = PlayerPrefs.GetInt($"{catData.catId}_unlocked", 0) == 1;
     }
 

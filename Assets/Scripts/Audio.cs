@@ -17,6 +17,10 @@ public class Audio : MonoBehaviour
     public AudioSource catAppear;
     public AudioSource bullet;
     public AudioSource enemyDeath;
+    public AudioSource win;
+    public AudioSource lose;
+
+
 
 
 
@@ -28,7 +32,6 @@ public class Audio : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
