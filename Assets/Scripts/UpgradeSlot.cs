@@ -93,8 +93,10 @@ public class UpgradeSlot : MonoBehaviour
 
         int damage = catData.GetDamageForLevel(currentLevel);
         float fireRate = catData.GetFireRateForLevel(currentLevel);
+        float range = catData.GetDetectionRangeForLevel(currentLevel);
+        float bulletSpeed = catData.GetBulletSpeedForLevel(currentLevel);
 
-        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, 0f, 0f);
+        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, range,bulletSpeed );
     }
     void RefreshUI()
     {

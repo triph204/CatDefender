@@ -7,7 +7,7 @@ public class StatsPanelUI : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject panelRoot;
-    [SerializeField] private Transform catDisplaySlot; // vị trí trống để spawn con mèo vào
+    [SerializeField] private Transform catDisplaySlot;
     [SerializeField] private TextMeshProUGUI levelText;
     [SerializeField] private TextMeshProUGUI damageText;
     [SerializeField] private TextMeshProUGUI fireRateText;
@@ -28,7 +28,12 @@ public class StatsPanelUI : MonoBehaviour
             Destroy(currentCatInstance);
 
         if (catPrefab != null)
+        {
             currentCatInstance = Instantiate(catPrefab, catDisplaySlot);
+            currentCatInstance.transform.localPosition = Vector3.zero;
+            currentCatInstance.transform.localRotation = Quaternion.identity;
+            currentCatInstance.transform.localScale = Vector3.one;
+        }
 
         levelText.text = $"Level {level}";
         damageText.text = $"Damage: {damage}";
@@ -37,22 +42,6 @@ public class StatsPanelUI : MonoBehaviour
         bulletSpeedText.text = $"Bullet Speed: {bulletSpeed:F1}";
 
         panelRoot.SetActive(true);
-        if (catPrefab != null)
-        {
-            currentCatInstance = Instantiate(catPrefab, catDisplaySlot);
-            currentCatInstance.transform.localPosition = Vector3.zero;
-            currentCatInstance.transform.localRotation = Quaternion.identity;
-            currentCatInstance.transform.localScale = Vector3.one;
-
-            // Ép toàn bộ SpriteRenderer con (kể cả nested) vẽ trên cùng layer với Panel, order cao nhất
-            SpriteRenderer[] renderers = currentCatInstance.GetComponentsInChildren<SpriteRenderer>();
-            foreach (var r in renderers)
-            {
-                r.sortingLayerName = "UIPRO"; // trùng sorting layer với Canvas Panel
-                r.sortingOrder = 999;
-            }
-
-        }
     }
 
     public void Hide()
@@ -61,5 +50,15 @@ public class StatsPanelUI : MonoBehaviour
 
         if (currentCatInstance != null)
             Destroy(currentCatInstance);
+    }
+    public void Back()
+    {
+        panelRoot.SetActive(false);
+
+        if (currentCatInstance != null)
+        {
+            Destroy(currentCatInstance);
+            currentCatInstance = null;
+        }
     }
 }
