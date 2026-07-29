@@ -13,7 +13,8 @@ public class BlockerCat : MonoBehaviour, IDamageable
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private Animator animator;
-
+    [Header("Attack Audio")]
+[SerializeField] private AudioSource attackAudio;
     private float attackTimer;
     private Transform currentTarget;
 

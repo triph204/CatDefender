@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class CatSelectionManager : MonoBehaviour
 {
-    [SerializeField] private List<CatSelectPanel> allPanels; // kéo cả 12 panel vào đây
+    [SerializeField] private List<CatSelectPanel> allPanels; 
     private CatSelectPanel currentSelected;
 
     void Awake()
@@ -17,14 +17,14 @@ public class CatSelectionManager : MonoBehaviour
 
     void HandlePanelClicked(CatSelectPanel clickedPanel)
     {
-        // Tắt highlight tất cả trước
+      
         foreach (var panel in allPanels)
         {
             if (panel == null) continue;
             panel.SetHighlight(panel == clickedPanel);
         }
         currentSelected = clickedPanel;
-        // TODO: xử lý thêm logic khi chọn mèo (ví dụ hiện thông tin mèo đó)
+
     }
 
     void OnDestroy()

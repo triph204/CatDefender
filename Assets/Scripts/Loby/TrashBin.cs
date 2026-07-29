@@ -11,13 +11,15 @@ public class TrashBin : MonoBehaviour
 
     void OnMouseDown()
     {
-        if (PlacedCatSelectionManager.CurrentSelected is SelectableCat selected)
+        if (PlacedCatSelectionManager.CurrentSelected is LobbyCat selected)
         {
-            PlacementSlot slot = selected.GetOwnerSlot();
-            slot.ClearSlot();
+            
+            selected.RemoveFromCurrentSlot();
 
             PlacedCatSelectionManager.ClearSelection();
             Destroy(selected.gameObject);
+            if (Audio.instance != null)
+                Audio.instance.PlaySound(Audio.instance.trash); 
         }
     }
 }

@@ -28,13 +28,13 @@ public class ShopItemBuyButton : MonoBehaviour
 
         if (existingSlot == null && !loadoutManager.HasEmptySlot())
         {
-            Debug.Log("Đã đầy 3 ô, không thể mua vật phẩm mới!");
+            GameToast.Show("Đã đầy 3 ô, không thể mua vật phẩm mới!");
             return;
         }
 
         if (!wallet.TrySpend(itemData.cost))
         {
-            Debug.Log("Không đủ tiền!");
+            GameToast.Show("Không đủ tiền!");
             return;
         }
 

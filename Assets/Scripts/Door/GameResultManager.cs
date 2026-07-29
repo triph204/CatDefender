@@ -22,7 +22,7 @@ public class GameResultManager : MonoBehaviour
 
         if (Audio.instance != null)
             Audio.instance.PlaySound(Audio.instance.win);
-        Time.timeScale = 0f; // dừng game lại (tùy chọn)
+        Time.timeScale = 0f; 
     }
 
     void ShowLosePanel()

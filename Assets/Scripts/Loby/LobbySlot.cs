@@ -23,7 +23,7 @@ public class LobbySlot : MonoBehaviour
 
     private GameObject currentCatInstance;
     private bool isUnlocked;
-    private bool hasBeenUsed = false; // đã từng gọi mèo ra chưa, chỉ cho phép đúng 1 lần
+    private bool hasBeenUsed = false;
 
     void Start()
     {
@@ -53,6 +53,13 @@ public class LobbySlot : MonoBehaviour
 
     void OnMouseDown()
     {
+        // Hết giờ chuẩn bị -> chặn hoàn toàn, không mở khóa và không gọi mèo mới
+        if (!BattlePhaseManager.IsPrepPhase)
+        {
+            GameToast.Show("Đã hết thời gian chuẩn bị, không thể thao tác với ô lobby nữa!");
+            return;
+        }
+
         if (!isUnlocked)
         {
             TryUnlockSlot();
@@ -61,7 +68,6 @@ public class LobbySlot : MonoBehaviour
 
         if (currentCatInstance != null) return;
 
-        // Ưu tiên: nhận lại mèo đang được chọn (nếu đã đặt trên thùng gỗ) -> luôn cho phép, không tính là "gọi mới"
         if (PlacedCatSelectionManager.CurrentSelected is LobbyCat selectedPlacedCat && selectedPlacedCat.IsPlaced)
         {
             ReceiveReturningCat(selectedPlacedCat);
@@ -69,10 +75,9 @@ public class LobbySlot : MonoBehaviour
             return;
         }
 
-        // Ô đã từng được dùng để gọi mèo rồi -> không cho mở panel gọi mèo mới nữa
         if (hasBeenUsed)
         {
-            Debug.Log("Ô này đã được dùng rồi, không thể gọi thêm mèo mới.");
+            GameToast.Show("Ô này đã được dùng rồi, không thể gọi thêm mèo mới.");
             return;
         }
 
@@ -113,7 +118,7 @@ public class LobbySlot : MonoBehaviour
         }
         else
         {
-            Debug.Log("Không đủ tiền để mở ô này!");
+            GameToast.Show("Không đủ tiền để mở ô này!");
         }
     }
 
@@ -121,7 +126,7 @@ public class LobbySlot : MonoBehaviour
     {
         if (data.catPrefab == null) return;
 
-        hasBeenUsed = true; // đánh dấu ô này đã dùng, không cho gọi lại nữa
+        hasBeenUsed = true;
 
         GameObject instance = Instantiate(data.catPrefab, transform);
         instance.transform.localRotation = Quaternion.identity;

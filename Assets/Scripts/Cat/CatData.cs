@@ -13,6 +13,10 @@ public class CatData : ScriptableObject
     public int maxLevel = 10;
     public int segmentsPerLevel = 4;
 
+    [Header("Upgrade Cost")]
+    public int upgradeBaseCost = 50;
+    public int upgradeCostPerLevel = 20;
+
     [Header("Base Stats")]
     public float baseDamage = 10;
     public float damagePerLevel = 5;
@@ -28,5 +32,9 @@ public class CatData : ScriptableObject
     public int GetDamageForLevel(int level) => Mathf.RoundToInt(growth.GetValue(baseDamage, damagePerLevel, level));
     public float GetFireRateForLevel(int level) => growth.GetValue(baseFireRate, fireRatePerLevel, level);
     public float GetDetectionRangeForLevel(int level) => growth.GetValue(baseDetectionRange, detectionRangePerLevel, level);
+    public int GetUpgradeCost(int currentLevel)
+    {
+        return upgradeBaseCost + (currentLevel - 1) * upgradeCostPerLevel;
+    }
     public float GetBulletSpeedForLevel(int level) => growth.GetValue(baseBulletSpeed, bulletSpeedPerLevel, level);
 }

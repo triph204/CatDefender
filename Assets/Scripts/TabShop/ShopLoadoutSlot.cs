@@ -21,7 +21,7 @@ public class ShopLoadoutSlot : MonoBehaviour
     {
         EquippedItemId = PlayerPrefs.GetString($"loadout_slot_{slotIndex}", "");
 
-        // Nếu đã hết số lượng từ trước (dùng hết trong trận), tự động xóa khỏi ô
+        
         if (!string.IsNullOrEmpty(EquippedItemId) && PlayerInventory.GetQuantity(EquippedItemId) <= 0)
         {
             ClearSlot();
@@ -66,7 +66,7 @@ public class ShopLoadoutSlot : MonoBehaviour
 
         if (qty <= 0)
         {
-            ClearSlot(); // dùng hết -> xóa luôn, không giữ icon nữa
+            ClearSlot(); 
             return;
         }
 

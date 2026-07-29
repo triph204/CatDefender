@@ -12,6 +12,7 @@ public class UpgradeSlot : MonoBehaviour
     [SerializeField] private Image barImage;
     [SerializeField] private Button upgradeButton;
     [SerializeField] private Sprite[] barSprites;
+    [SerializeField] private TextMeshProUGUI upgradeCostText; // hiện giá tiền để nâng cấp
 
     [Header("Lock System")]
     [SerializeField] private GameObject lockIcon;
@@ -49,6 +50,12 @@ public class UpgradeSlot : MonoBehaviour
 
     void OnUnlockClicked()
     {
+        if (!BattlePhaseManager.IsPrepPhase)
+        {
+            GameToast.Show("Đã hết thời gian chuẩn bị, không thể mở khóa mèo!");
+            return;
+        }
+
         if (isUnlocked) return;
 
         if (wallet.TrySpend(catData.unlockCost))
@@ -61,17 +68,35 @@ public class UpgradeSlot : MonoBehaviour
         }
         else
         {
-            Debug.Log($"Không đủ tiền để mở khóa {catData.catName}!");
+            GameToast.Show($"Không đủ tiền để mở khóa!");
         }
     }
 
     void OnUpgradeClicked()
     {
-        if (!isUnlocked) return;
+        if (!BattlePhaseManager.IsPrepPhase)
+        {
+            GameToast.Show("Đã hết thời gian chuẩn bị, không thể nâng cấp mèo!");
+            return;
+        }
+
+        if (!isUnlocked)
+        {
+            GameToast.Show("Mèo chưa được mở khóa!");
+            return;
+        }
 
         if (currentLevel >= catData.maxLevel)
         {
-            Debug.Log($"{catData.catName} đã max cấp!");
+            GameToast.Show("Đã max cấp!");
+            return;
+        }
+
+        int cost = catData.GetUpgradeCost(currentLevel);
+
+        if (!wallet.TrySpend(cost))
+        {
+            GameToast.Show($"Không đủ tiền để nâng cấp cần {cost}");
             return;
         }
 
@@ -93,34 +118,51 @@ public class UpgradeSlot : MonoBehaviour
 
         int damage = catData.GetDamageForLevel(currentLevel);
         float fireRate = catData.GetFireRateForLevel(currentLevel);
-        float range = catData.GetDetectionRangeForLevel(currentLevel);
-        float bulletSpeed = catData.GetBulletSpeedForLevel(currentLevel);
 
-        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, range,bulletSpeed );
+        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, 0f, 0f);
     }
+
     void RefreshUI()
     {
         if (!isUnlocked)
         {
-            if (lockIcon != null) lockIcon.SetActive(true);
-            if (unlockCostText != null) unlockCostText.text = catData.unlockCost.ToString();
+            if (lockIcon != null)
+                lockIcon.SetActive(true);
 
+            if (unlockCostText != null)
+                unlockCostText.text = catData.unlockCost.ToString();
+
+            // Chưa mở khóa thì không cho bấm
             upgradeButton.interactable = false;
+
             levelText.text = "Locked";
+
+            if (upgradeCostText != null)
+                upgradeCostText.text = catData.unlockCost.ToString();
+
             return;
         }
 
-        if (lockIcon != null) lockIcon.SetActive(false);
+        if (lockIcon != null)
+            lockIcon.SetActive(false);
 
         levelText.text = $"Level {currentLevel}";
 
         bool isMaxLevel = currentLevel >= catData.maxLevel;
-        upgradeButton.interactable = !isMaxLevel;
 
-        int barIndex = isMaxLevel ? barSprites.Length - 1 : currentSegment;
-        barImage.sprite = barSprites[barIndex];
+        // Luôn cho phép bấm sau khi đã mở khóa
+        upgradeButton.interactable = true;
+
+        int barIndex = isMaxLevel
+            ? barSprites.Length - 1
+            : Mathf.Clamp(currentSegment, 0, barSprites.Length - 1);
+
+        if (barSprites != null && barSprites.Length > 0)
+            barImage.sprite = barSprites[barIndex];
+
+        if (upgradeCostText != null)
+            upgradeCostText.text = isMaxLevel ? "MAX" : catData.GetUpgradeCost(currentLevel).ToString();
     }
-
     void SaveProgress()
     {
         PlayerPrefs.SetInt($"{catData.catId}_level", currentLevel);

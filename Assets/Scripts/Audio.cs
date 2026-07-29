@@ -19,6 +19,8 @@ public class Audio : MonoBehaviour
     public AudioSource enemyDeath;
     public AudioSource win;
     public AudioSource lose;
+    public AudioSource trash;
+
 
 
 

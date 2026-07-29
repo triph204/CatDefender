@@ -6,13 +6,13 @@ using System;
 [RequireComponent(typeof(Image))]
 public class CatSelectPanel : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private Image highlightRing; // kéo Image PNG vòng vàng vào đây
+    [SerializeField] private Image highlightRing; 
     public event Action<CatSelectPanel> OnPanelClicked;
 
     void Awake()
     {
         if (highlightRing != null)
-            highlightRing.gameObject.SetActive(false); // ẩn viền lúc đầu
+            highlightRing.gameObject.SetActive(false); 
     }
 
     public void OnPointerClick(PointerEventData eventData)

@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81c6d73e529df54f9cc973bff31cca0, type: 3}
   m_Name: CatData10
   m_EditorClassIdentifier: Assembly-CSharp::CatData
+  unlockCost: 500
+  isDefaultUnlocked: 0
   catId: 10
   catName: Cat10
   catPrefab: {fileID: 9079953728178529517, guid: 2ef81fb3f7df2644897ba281361b4cf3, type: 3}
   maxLevel: 10
   segmentsPerLevel: 10
-  baseDamage: 10
+  upgradeBaseCost: 50
+  upgradeCostPerLevel: 20
+  baseDamage: 25
   damagePerLevel: 5
   baseFireRate: 1
   fireRatePerLevel: 0.1
   baseDetectionRange: 5
   detectionRangePerLevel: 0.3
-  baseBulletSpeed: 8
+  baseBulletSpeed: 6
   bulletSpeedPerLevel: 0.5

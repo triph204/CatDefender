@@ -4,7 +4,7 @@ using TMPro;
 public class BattlePrepManager : MonoBehaviour
 {
     [Header("Prep Settings")]
-    [SerializeField] private float prepTime = 30f;
+    [SerializeField] private float prepTime = 60f;
 
     [Header("References")]
     [SerializeField] private TextMeshProUGUI countdownText;
@@ -17,8 +17,12 @@ public class BattlePrepManager : MonoBehaviour
     {
         timer = prepTime;
         battleStarted = false;
+
+        BattlePhaseManager.SetPrepPhase(true); // luôn reset đúng mỗi khi bắt đầu trận mới
+
         if (Audio.instance != null)
             Audio.instance.PlaySound(Audio.instance.ccountdown);
+
         UpdateCountdownText();
     }
 
@@ -48,6 +52,8 @@ public class BattlePrepManager : MonoBehaviour
     void StartBattle()
     {
         battleStarted = true;
+
+        BattlePhaseManager.SetPrepPhase(false); // hết giờ -> khóa mọi thao tác mở khóa/mua/nâng cấp
 
         if (countdownText != null)
             countdownText.gameObject.SetActive(false);

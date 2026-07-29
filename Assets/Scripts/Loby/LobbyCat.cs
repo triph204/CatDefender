@@ -145,4 +145,18 @@ public class LobbyCat : MonoBehaviour, ISelectable
         if (highlightFrame != null)
             Destroy(highlightFrame);
     }
+    public void RemoveFromCurrentSlot()
+    {
+        if (ownerLobbySlot != null)
+        {
+            ownerLobbySlot.ClearSlot();
+            ownerLobbySlot = null;
+        }
+
+        if (currentSlot != null)
+        {
+            currentSlot.ClearSlot();
+            currentSlot = null;
+        }
+    }
 }

@@ -20,65 +20,78 @@ public class RepairWallButton : MonoBehaviour
 
     private int usedCount;
 
-    void Start()
+    private void Start()
     {
         usedCount = 0;
-        repairButton.onClick.AddListener(OnRepairClicked);
+
+        if (repairButton != null)
+            repairButton.onClick.AddListener(OnRepairClicked);
+
         RefreshUI();
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
         if (door != null)
             door.OnHealthChanged += HandleHealthChanged;
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         if (door != null)
             door.OnHealthChanged -= HandleHealthChanged;
     }
 
-    void HandleHealthChanged(int current, int max)
+    private void HandleHealthChanged(int current, int max)
     {
         RefreshUI();
     }
 
-    void OnRepairClicked()
+    private void OnRepairClicked()
     {
-        if (usedCount >= maxRepairPerBattle)
-        {
-            Debug.Log("Đã hết lượt sửa tường trong trận này!");
+        if (door == null || wallet == null)
             return;
-        }
 
+        // Tường đầy máu
         if (door.CurrentHealth >= door.MaxHealth)
         {
-            Debug.Log("Tường đã đầy máu, không cần sửa!");
+            GameToast.Show("Tường đã đầy máu, không cần sửa!");
             return;
         }
 
-        if (wallet.TrySpend(repairCost))
+        // Hết lượt sửa
+        if (usedCount >= maxRepairPerBattle)
         {
-            door.Heal(repairAmount);
-            usedCount++;
-            RefreshUI();
+            GameToast.Show("Đã hết lượt sửa tường trong trận này!");
+            return;
         }
-        else
+
+        // Không đủ tiền
+        if (!wallet.TrySpend(repairCost))
         {
-            Debug.Log("Không đủ tiền để sửa tường!");
+            GameToast.Show("Không đủ tiền để sửa tường!");
+            return;
         }
+
+        // Sửa tường
+        door.Heal(repairAmount);
+        usedCount++;
+
+        RefreshUI();
     }
 
-    void RefreshUI()
+    private void RefreshUI()
     {
-        int remaining = maxRepairPerBattle - usedCount;
-        repairCountText.text = $"Repair: {remaining}/{maxRepairPerBattle}";
+        int remaining = Mathf.Max(0, maxRepairPerBattle - usedCount);
+
+        if (repairCountText != null)
+            repairCountText.text = $"Repair: {remaining}/{maxRepairPerBattle}";
 
         if (costText != null)
             costText.text = repairCost.ToString();
 
-        bool canRepair = remaining > 0 && door.CurrentHealth < door.MaxHealth;
-        repairButton.interactable = canRepair;
+        // Luôn cho phép bấm để hiển thị thông báo khi không thể sửa
+        if (repairButton != null)
+            repairButton.interactable = true;
     }
 }
