@@ -4,9 +4,12 @@ public class EnemyAI : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private int damage = 10;
-    [SerializeField] private float attackInterval = 1f;
     [SerializeField] private float attackRange = 0.5f;
     [SerializeField] private Animator animator;
+
+    [Header("Walk Sound")]
+    [SerializeField] private AudioSource walkAudioSource;
+    [SerializeField] private AudioClip walkClip;
 
     [Header("Blocker Detection")]
     [SerializeField] private LayerMask blockerLayer;
@@ -18,8 +21,17 @@ public class EnemyAI : MonoBehaviour
     private IDamageable currentBlocker;
     private Transform currentBlockerTransform;
 
-    private float attackTimer;
     private bool isAttacking = false;
+
+    void Start()
+    {
+        if (walkAudioSource != null && walkClip != null)
+        {
+            walkAudioSource.clip = walkClip;
+            walkAudioSource.loop = true;
+            walkAudioSource.Play();
+        }
+    }
 
     public void SetTarget(BaseDoor door)
     {
@@ -48,13 +60,13 @@ public class EnemyAI : MonoBehaviour
         else
         {
             SetAttackingState(true);
-            AttackTarget(activeTarget);
+            // Không tự tính damage ở đây nữa -> chờ Animation Event gọi DealDamage()
         }
     }
 
     void CheckForBlocker()
     {
-        if (currentBlocker != null && !currentBlocker.IsDestroyed) return; // đang đánh 1 blocker rồi, không đổi mục tiêu
+        if (currentBlocker != null && !currentBlocker.IsDestroyed) return;
 
         Collider2D hit = Physics2D.OverlapCircle(transform.position, blockerDetectionRange, blockerLayer);
 
@@ -76,14 +88,13 @@ public class EnemyAI : MonoBehaviour
         transform.position += (Vector3)(direction * moveSpeed * Time.deltaTime);
     }
 
-    void AttackTarget(IDamageable target)
+    public void DealDamage()
     {
-        attackTimer += Time.deltaTime;
-        if (attackTimer >= attackInterval)
-        {
-            target.TakeDamage(damage);
-            attackTimer = 0;
-        }
+        bool hasActiveBlocker = currentBlocker != null && !currentBlocker.IsDestroyed;
+        IDamageable activeTarget = hasActiveBlocker ? currentBlocker : targetDamageable;
+
+        if (activeTarget != null)
+            activeTarget.TakeDamage(damage);
     }
 
     void SetAttackingState(bool attacking)
@@ -91,5 +102,13 @@ public class EnemyAI : MonoBehaviour
         if (isAttacking == attacking) return;
         isAttacking = attacking;
         animator.SetBool("IsAttacking", attacking);
+
+        if (walkAudioSource != null)
+        {
+            if (attacking)
+                walkAudioSource.Stop();
+            else
+                walkAudioSource.Play();
+        }
     }
 }

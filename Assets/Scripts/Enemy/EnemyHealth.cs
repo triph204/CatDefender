@@ -1,12 +1,10 @@
 using UnityEngine;
 using System;
-using System.Collections;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private int maxHealth = 30;
     [SerializeField] private Animator animator;
-    [SerializeField] private float destroyDelay = 1f;
 
     [Header("Reward")]
     [SerializeField] private int goldReward = 10;
@@ -20,7 +18,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public event Action OnDeath;
     public event Action<int, int> OnHealthChanged;
 
-    void Awake() => currentHealth = maxHealth;
+    void Awake()
+    {
+        currentHealth = maxHealth;
+    }
 
     public void TakeDamage(int amount)
     {
@@ -41,21 +42,22 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         OnDeath?.Invoke();
 
         if (Audio.instance != null)
-            Audio.instance.PlaySound(Audio.instance.enemyDeath);
+            Audio.instance.PlaySound(Audio.instance.zomdie);
 
         if (CoinFxManager.instance != null)
             CoinFxManager.instance.SpawnCoin(transform.position, goldReward);
 
         var enemyAI = GetComponent<EnemyAI>();
-        if (enemyAI != null) enemyAI.enabled = false;
+        if (enemyAI != null)
+            enemyAI.enabled = false;
 
         var collider = GetComponent<Collider2D>();
-        if (collider != null) collider.enabled = false;
+        if (collider != null)
+            collider.enabled = false;
 
         if (animator != null)
         {
             animator.SetTrigger("Die");
-            StartCoroutine(DestroyAfterAnimation());
         }
         else
         {
@@ -63,9 +65,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
     }
 
-    IEnumerator DestroyAfterAnimation()
+    public void DestroyEnemy()
     {
-        yield return new WaitForSeconds(destroyDelay);
         Destroy(gameObject);
     }
 }

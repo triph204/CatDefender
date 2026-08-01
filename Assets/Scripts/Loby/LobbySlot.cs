@@ -53,13 +53,20 @@ public class LobbySlot : MonoBehaviour
 
     void OnMouseDown()
     {
-        // Hết giờ chuẩn bị -> chặn hoàn toàn, không mở khóa và không gọi mèo mới
-        if (!BattlePhaseManager.IsPrepPhase)
+        // Nếu đang cầm mèo từ thùng thì luôn cho trả về
+        if (PlacedCatSelectionManager.CurrentSelected is LobbyCat selectedPlacedCat && selectedPlacedCat.IsPlaced)
         {
-            GameToast.Show("Đã hết thời gian chuẩn bị, không thể thao tác với ô lobby nữa!");
+            ReceiveReturningCat(selectedPlacedCat);
+            PlacedCatSelectionManager.ClearSelection();
             return;
         }
 
+        // Chỉ cấm tạo mèo mới
+        if (!BattlePhaseManager.IsPrepPhase)
+        {
+            GameToast.Show("Đã hết thời gian chuẩn bị!");
+            return;
+        }
         if (!isUnlocked)
         {
             TryUnlockSlot();
@@ -68,12 +75,7 @@ public class LobbySlot : MonoBehaviour
 
         if (currentCatInstance != null) return;
 
-        if (PlacedCatSelectionManager.CurrentSelected is LobbyCat selectedPlacedCat && selectedPlacedCat.IsPlaced)
-        {
-            ReceiveReturningCat(selectedPlacedCat);
-            PlacedCatSelectionManager.ClearSelection();
-            return;
-        }
+       
 
         if (hasBeenUsed)
         {

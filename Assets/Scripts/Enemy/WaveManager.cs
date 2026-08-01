@@ -2,13 +2,30 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System;
-using TMPro; // nếu dùng TextMeshPro
+using TMPro;
 
 [System.Serializable]
 public class WaveData
 {
+    [Header("Normal Enemy")]
     public GameObject[] enemyPrefabs;
     public int enemyCount;
+
+    [Header("Boss")]
+    public GameObject bossPrefab;
+
+    public enum SpawnType
+    {
+        NormalOnly,
+        BossEveryXEnemy,
+        BossOnly
+    }
+
+    public SpawnType spawnType = SpawnType.NormalOnly;
+
+    [Tooltip("Chỉ dùng cho BossEveryXEnemy")]
+    public int bossEvery = 10;
+
     public float spawnInterval = 0.5f;
 }
 
@@ -24,7 +41,7 @@ public class WaveManager : MonoBehaviour
 
     private int currentWaveIndex = 0;
     private int aliveEnemyCount = 0;
-    private bool canStart = false; // cờ chờ tín hiệu bắt đầu
+    private bool canStart = false;
 
     public event Action OnAllWavesCompleted;
 
@@ -41,7 +58,7 @@ public class WaveManager : MonoBehaviour
 
     IEnumerator RunWaves()
     {
-        yield return new WaitUntil(() => canStart); // đứng chờ ở đây cho tới khi được phép chạy
+        yield return new WaitUntil(() => canStart);
 
         while (currentWaveIndex < waves.Count)
         {
@@ -62,10 +79,45 @@ public class WaveManager : MonoBehaviour
 
     IEnumerator SpawnWave(WaveData wave)
     {
-        for (int i = 0; i < wave.enemyCount; i++)
+        switch (wave.spawnType)
         {
-            SpawnEnemy(wave);
-            yield return new WaitForSeconds(wave.spawnInterval);
+            case WaveData.SpawnType.NormalOnly:
+
+                for (int i = 0; i < wave.enemyCount; i++)
+                {
+                    SpawnEnemy(wave);
+                    yield return new WaitForSeconds(wave.spawnInterval);
+                }
+
+                break;
+
+            case WaveData.SpawnType.BossEveryXEnemy:
+
+                for (int i = 1; i <= wave.enemyCount; i++)
+                {
+                    SpawnEnemy(wave);
+                    yield return new WaitForSeconds(wave.spawnInterval);
+
+                    if (wave.bossPrefab != null &&
+                        wave.bossEvery > 0 &&
+                        i % wave.bossEvery == 0)
+                    {
+                        SpawnBoss(wave);
+                        yield return new WaitForSeconds(wave.spawnInterval);
+                    }
+                }
+
+                break;
+
+            case WaveData.SpawnType.BossOnly:
+
+                for (int i = 0; i < wave.enemyCount; i++)
+                {
+                    SpawnBoss(wave);
+                    yield return new WaitForSeconds(wave.spawnInterval);
+                }
+
+                break;
         }
     }
 
@@ -76,6 +128,7 @@ public class WaveManager : MonoBehaviour
             Debug.LogError("Wave chưa gán Enemy Prefabs!", this);
             return;
         }
+
         if (spawnPoints == null || spawnPoints.Length == 0)
         {
             Debug.LogError("WaveManager chưa gán Spawn Points!", this);
@@ -86,8 +139,10 @@ public class WaveManager : MonoBehaviour
         Transform spawnPoint = spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
 
         GameObject enemy = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+
         EnemyAI ai = enemy.GetComponent<EnemyAI>();
-        ai.SetTarget(targetDoor);
+        if (ai != null)
+            ai.SetTarget(targetDoor);
 
         aliveEnemyCount++;
 
@@ -96,10 +151,39 @@ public class WaveManager : MonoBehaviour
             health.OnDeath += () => aliveEnemyCount--;
     }
 
+    void SpawnBoss(WaveData wave)
+    {
+        if (wave.bossPrefab == null)
+        {
+            Debug.LogWarning("Wave chưa gán Boss Prefab!", this);
+            return;
+        }
+
+        if (spawnPoints == null || spawnPoints.Length == 0)
+        {
+            Debug.LogError("WaveManager chưa gán Spawn Points!", this);
+            return;
+        }
+
+        Transform spawnPoint = spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
+
+        GameObject boss = Instantiate(wave.bossPrefab, spawnPoint.position, Quaternion.identity);
+
+        EnemyAI ai = boss.GetComponent<EnemyAI>();
+        if (ai != null)
+            ai.SetTarget(targetDoor);
+
+        aliveEnemyCount++;
+
+        EnemyHealth health = boss.GetComponent<EnemyHealth>();
+        if (health != null)
+            health.OnDeath += () => aliveEnemyCount--;
+    }
+
     void UpdateWaveText()
     {
         if (waveText != null)
-            waveText.text = $" {currentWaveIndex + 1}/{waves.Count}";
+            waveText.text = $"{currentWaveIndex + 1}/{waves.Count}";
     }
 
     void HandleGameOver()

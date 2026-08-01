@@ -16,10 +16,15 @@ public class Audio : MonoBehaviour
     public AudioSource lobbyClick;
     public AudioSource catAppear;
     public AudioSource bullet;
-    public AudioSource enemyDeath;
     public AudioSource win;
     public AudioSource lose;
     public AudioSource trash;
+    public AudioSource zomattack;
+    public AudioSource zomdie;
+       
+    public AudioSource trans;
+
+
 
 
 

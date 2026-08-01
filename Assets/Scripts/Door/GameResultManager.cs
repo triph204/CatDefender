@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class GameResultManager : MonoBehaviour
 {
+    [SerializeField] private int levelIndex = 1; // gán đúng số level của Scene này (VD Level2 -> điền 2)
     [SerializeField] private BaseDoor door;
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private GameObject winPanel;
@@ -19,16 +20,16 @@ public class GameResultManager : MonoBehaviour
     void ShowWinPanel()
     {
         winPanel.SetActive(true);
+        Time.timeScale = 0f;
 
+        LevelProgress.MarkLevelCompleted(levelIndex); // đánh dấu level này đã qua
         if (Audio.instance != null)
             Audio.instance.PlaySound(Audio.instance.win);
-        Time.timeScale = 0f; 
     }
 
     void ShowLosePanel()
     {
         losePanel.SetActive(true);
-
         if (Audio.instance != null)
             Audio.instance.PlaySound(Audio.instance.lose);
         Time.timeScale = 0f;
@@ -39,5 +40,4 @@ public class GameResultManager : MonoBehaviour
         door.OnDoorDestroyed -= ShowLosePanel;
         waveManager.OnAllWavesCompleted -= ShowWinPanel;
     }
-   
 }
