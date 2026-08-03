@@ -50,11 +50,7 @@ public class UpgradeSlot : MonoBehaviour
 
     void OnUnlockClicked()
     {
-        if (!BattlePhaseManager.IsPrepPhase)
-        {
-            GameToast.Show("Đã hết thời gian chuẩn bị, không thể mở khóa mèo!");
-            return;
-        }
+       
 
         if (isUnlocked) return;
 
@@ -74,11 +70,7 @@ public class UpgradeSlot : MonoBehaviour
 
     void OnUpgradeClicked()
     {
-        if (!BattlePhaseManager.IsPrepPhase)
-        {
-            GameToast.Show("Đã hết thời gian chuẩn bị, không thể nâng cấp mèo!");
-            return;
-        }
+        
 
         if (!isUnlocked)
         {
@@ -118,10 +110,11 @@ public class UpgradeSlot : MonoBehaviour
 
         int damage = catData.GetDamageForLevel(currentLevel);
         float fireRate = catData.GetFireRateForLevel(currentLevel);
+        float range = catData.GetDetectionRangeForLevel(currentLevel);
+        float bulletSpeed = catData.GetBulletSpeedForLevel(currentLevel);
 
-        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, 0f, 0f);
+        StatsPanelUI.Instance.Show(catData.catPrefab, currentLevel, damage, fireRate, range, bulletSpeed);
     }
-
     void RefreshUI()
     {
         if (!isUnlocked)

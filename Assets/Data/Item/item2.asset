@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   useSound: {fileID: 8300000, guid: db1ddc94d05a8d444868d446b019b751, type: 3}
   isBlockerUnit: 1
-  blockerHealth: 100
-  blockerAttackDamage: 15
+  blockerHealth: 200
+  blockerAttackDamage: 50
   blockerAttackInterval: 2
   blockerAttackRange: 0.8
   itemId: 2
   itemName: CatGudi
   icon: {fileID: -89120028969487279, guid: b523e96947472424ba582929d9dfaa10, type: 3}
-  cost: 100
+  cost: 200
   effectPrefab: {fileID: 8581577423565117294, guid: 7c9bc60c27ca3d74bb99fe9b055d0118, type: 3}
   damageAmount: 50
   radius: 2

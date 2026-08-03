@@ -665,26 +665,15 @@ MonoBehaviour:
     - {fileID: 7632199893074268962, guid: a69f77c5410d1c145a9eaafe5ed822e7, type: 3}
     enemyCount: 8
     bossPrefab: {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
-    spawnType: 1
+    spawnType: 0
     bossEvery: 5
-    spawnInterval: 2
-  - enemyPrefabs:
-    - {fileID: 7632199893074268962, guid: a69f77c5410d1c145a9eaafe5ed822e7, type: 3}
-    - {fileID: 4728171640588020565, guid: 19f4f9512b2d5b14784817193ce87e3a, type: 3}
-    - {fileID: 8824927681923653645, guid: 8e28df85e96a07941b421822055cd217, type: 3}
-    - {fileID: 7082899634367849706, guid: 91d2624619ff1154fbc97e30c8c43250, type: 3}
-    - {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
-    enemyCount: 9
-    bossPrefab: {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
-    spawnType: 1
-    bossEvery: 10
     spawnInterval: 2
   - enemyPrefabs:
     - {fileID: 8824927681923653645, guid: 8e28df85e96a07941b421822055cd217, type: 3}
     - {fileID: 7632199893074268962, guid: a69f77c5410d1c145a9eaafe5ed822e7, type: 3}
     - {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
     - {fileID: 1716149600524757129, guid: 7af256eab03675b449be35bc690099e4, type: 3}
-    enemyCount: 8
+    enemyCount: 10
     bossPrefab: {fileID: 0}
     spawnType: 0
     bossEvery: 10
@@ -694,24 +683,25 @@ MonoBehaviour:
     - {fileID: 7632199893074268962, guid: a69f77c5410d1c145a9eaafe5ed822e7, type: 3}
     - {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
     - {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
-    enemyCount: 6
-    bossPrefab: {fileID: 0}
-    spawnType: 0
-    bossEvery: 10
+    enemyCount: 10
+    bossPrefab: {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
+    spawnType: 1
+    bossEvery: 5
     spawnInterval: 2
   - enemyPrefabs:
     - {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
     - {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
-    enemyCount: 6
-    bossPrefab: {fileID: 0}
-    spawnType: 0
-    bossEvery: 10
+    enemyCount: 10
+    bossPrefab: {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
+    spawnType: 1
+    bossEvery: 5
     spawnInterval: 2
   - enemyPrefabs:
-    - {fileID: 1306644588202337784, guid: f6737ef2401263f43a8b9cf7902fc02a, type: 3}
-    enemyCount: 1
-    bossPrefab: {fileID: 0}
-    spawnType: 0
+    - {fileID: 9004767742081245329, guid: eae6e45718615504ca6d7dfde44cadcb, type: 3}
+    - {fileID: 4107362425886924591, guid: abbdd03a3b834314ab10c5ef2c655ecc, type: 3}
+    enemyCount: 10
+    bossPrefab: {fileID: 1306644588202337784, guid: f6737ef2401263f43a8b9cf7902fc02a, type: 3}
+    spawnType: 1
     bossEvery: 10
     spawnInterval: 2
   spawnPoints:
@@ -1258,19 +1248,19 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 294580518}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.000022888184}
-  m_LocalScale: {x: 0.012499999, y: 0.012499999, z: 0.012499999}
+  m_LocalPosition: {x: 0, y: 0, z: -12959.995}
+  m_LocalScale: {x: 1.7999997, y: 1.7999997, z: 1.7999997}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 506784118}
   - {fileID: 948590525}
   - {fileID: 572635477}
   - {fileID: 578654545}
-  m_Father: {fileID: 2100557508}
+  m_Father: {fileID: 760992415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1476.7986, y: -723.2986}
+  m_AnchoredPosition: {x: 461.00366, y: -474.99612}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &303233831
@@ -4101,6 +4091,7 @@ RectTransform:
   - {fileID: 743843474}
   - {fileID: 1498095995}
   - {fileID: 169014680}
+  - {fileID: 294580519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -12054,7 +12045,6 @@ RectTransform:
   - {fileID: 1547305354}
   - {fileID: 1817850126}
   - {fileID: 1344053314}
-  - {fileID: 294580519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

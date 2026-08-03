@@ -21,9 +21,9 @@ MonoBehaviour:
   itemId: 5
   itemName: Exp2
   icon: {fileID: 3878777246104867239, guid: d0a6656a3bb1cd740bfdfc054c419104, type: 3}
-  cost: 100
+  cost: 500
   effectPrefab: {fileID: 6808653555406172553, guid: c9b7d7198a00aad47921aeb979f89ddc, type: 3}
-  damageAmount: 50
-  radius: 2
+  damageAmount: 400
+  radius: 3
   autoTargetNearest: 0
   searchRange: 10

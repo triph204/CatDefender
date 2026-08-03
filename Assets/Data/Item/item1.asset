@@ -15,7 +15,7 @@ MonoBehaviour:
   useSound: {fileID: 8300000, guid: db1ddc94d05a8d444868d446b019b751, type: 3}
   isBlockerUnit: 1
   blockerHealth: 100
-  blockerAttackDamage: 15
+  blockerAttackDamage: 50
   blockerAttackInterval: 2
   blockerAttackRange: 0.8
   itemId: 1

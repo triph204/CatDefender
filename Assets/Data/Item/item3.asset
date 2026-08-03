@@ -21,9 +21,9 @@ MonoBehaviour:
   itemId: 3
   itemName: Boom
   icon: {fileID: 752903079900857444, guid: 5e88129a8b0bc034791ce4a24226605a, type: 3}
-  cost: 100
+  cost: 300
   effectPrefab: {fileID: 3011882374341599523, guid: 984b05b0cb8a8344c9d2029fcd7dfd2d, type: 3}
-  damageAmount: 50
+  damageAmount: 100
   radius: 2
   autoTargetNearest: 0
   searchRange: 10

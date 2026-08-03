@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81c6d73e529df54f9cc973bff31cca0, type: 3}
   m_Name: CatData11
   m_EditorClassIdentifier: Assembly-CSharp::CatData
-  unlockCost: 500
+  unlockCost: 800
   isDefaultUnlocked: 0
   catId: 11
   catName: Cat11

@@ -180,7 +180,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   moveSpeed: 0.5
   damage: 10
-  attackInterval: 1
   attackRange: 0.6
   animator: {fileID: 7684774872747801294}
   walkAudioSource: {fileID: 8326205331743944286, guid: 19f4f9512b2d5b14784817193ce87e3a, type: 3}
@@ -203,7 +202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 150
   animator: {fileID: 7684774872747801294}
-  goldReward: 20
+  goldReward: 70
 --- !u!82 &7352438689494034243
 AudioSource:
   m_ObjectHideFlags: 0

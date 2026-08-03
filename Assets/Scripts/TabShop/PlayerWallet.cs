@@ -9,7 +9,7 @@ public class PlayerWallet : MonoBehaviour
 
     public int GetBalance()
     {
-        return PlayerPrefs.GetInt(KEY, 1000);
+        return PlayerPrefs.GetInt(KEY, 2000);
     }
 
     public bool TrySpend(int amount)
