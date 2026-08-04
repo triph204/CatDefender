@@ -23,14 +23,29 @@ public class EnemyAI : MonoBehaviour
 
     private bool isAttacking = false;
 
-    void Start()
+    private void OnEnable()
     {
-        if (walkAudioSource != null && walkClip != null)
+        currentBlocker = null;
+        currentBlockerTransform = null;
+
+        targetDamageable = null;
+
+        isAttacking = false;
+
+        animator.SetBool("IsAttacking", false);
+        Audio.instance.PlaySound(Audio.instance.zomattack);
+        if (walkAudioSource != null)
         {
             walkAudioSource.clip = walkClip;
             walkAudioSource.loop = true;
             walkAudioSource.Play();
         }
+    }
+
+    private void OnDisable()
+    {
+        if (walkAudioSource != null)
+            walkAudioSource.Stop();
     }
 
     public void SetTarget(BaseDoor door)

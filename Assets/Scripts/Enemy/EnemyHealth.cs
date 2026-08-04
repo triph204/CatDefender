@@ -22,7 +22,20 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         currentHealth = maxHealth;
     }
+    private void OnEnable()
+    {
+        currentHealth = maxHealth;
 
+        IsDestroyed = false;
+
+        GetComponent<Collider2D>().enabled = true;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Die");
+            animator.Play("Idle", 0, 0);
+        }
+    }
     public void TakeDamage(int amount)
     {
         if (IsDestroyed) return;
@@ -61,12 +74,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
         else
         {
-            Destroy(gameObject);
+            EnemyPoolManager.Instance.Despawn(gameObject);
         }
     }
 
     public void DestroyEnemy()
     {
-        Destroy(gameObject);
+        EnemyPoolManager.Instance.Despawn(gameObject);
     }
 }

@@ -45,7 +45,7 @@ public class WaveManager : MonoBehaviour
 
     public event Action OnAllWavesCompleted;
 
-    void Start()
+    private void Start()
     {
         targetDoor.OnDoorDestroyed += HandleGameOver;
         StartCoroutine(RunWaves());
@@ -64,7 +64,7 @@ public class WaveManager : MonoBehaviour
         {
             UpdateWaveText();
 
-            yield return StartCoroutine(SpawnWave(waves[currentWaveIndex]));
+            yield return SpawnWave(waves[currentWaveIndex]);
 
             yield return new WaitUntil(() => aliveEnemyCount <= 0);
 
@@ -135,20 +135,32 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
-        GameObject prefab = wave.enemyPrefabs[UnityEngine.Random.Range(0, wave.enemyPrefabs.Length)];
-        Transform spawnPoint = spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
+        GameObject prefab =
+            wave.enemyPrefabs[UnityEngine.Random.Range(0, wave.enemyPrefabs.Length)];
 
-        GameObject enemy = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+        Transform spawn =
+            spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
+
+        // ===== DÙNG POOL =====
+        GameObject enemy = EnemyPoolManager.Instance.Spawn(
+            prefab,
+            spawn.position,
+            Quaternion.identity);
 
         EnemyAI ai = enemy.GetComponent<EnemyAI>();
         if (ai != null)
             ai.SetTarget(targetDoor);
 
-        aliveEnemyCount++;
-
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+
         if (health != null)
-            health.OnDeath += () => aliveEnemyCount--;
+        {
+            aliveEnemyCount++;
+
+            // tránh đăng ký nhiều lần khi object được tái sử dụng
+            health.OnDeath -= OnEnemyDeath;
+            health.OnDeath += OnEnemyDeath;
+        }
     }
 
     void SpawnBoss(WaveData wave)
@@ -165,19 +177,33 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
-        Transform spawnPoint = spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
+        Transform spawn =
+            spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
 
-        GameObject boss = Instantiate(wave.bossPrefab, spawnPoint.position, Quaternion.identity);
+        // ===== DÙNG POOL =====
+        GameObject boss = EnemyPoolManager.Instance.Spawn(
+            wave.bossPrefab,
+            spawn.position,
+            Quaternion.identity);
 
         EnemyAI ai = boss.GetComponent<EnemyAI>();
         if (ai != null)
             ai.SetTarget(targetDoor);
 
-        aliveEnemyCount++;
-
         EnemyHealth health = boss.GetComponent<EnemyHealth>();
+
         if (health != null)
-            health.OnDeath += () => aliveEnemyCount--;
+        {
+            aliveEnemyCount++;
+
+            health.OnDeath -= OnEnemyDeath;
+            health.OnDeath += OnEnemyDeath;
+        }
+    }
+
+    void OnEnemyDeath()
+    {
+        aliveEnemyCount--;
     }
 
     void UpdateWaveText()
